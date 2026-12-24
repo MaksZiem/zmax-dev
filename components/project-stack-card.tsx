@@ -93,7 +93,7 @@ export function ProjectStackCard({
                   ))}
                 </ul>
                 <ProjectActions project={project} locale={locale} className="mt-5">
-                  {project.apiDocs && (
+                  {project.apiDocs && project.online !== false && (
                     <a href={project.apiDocs} target="_blank" rel="noreferrer" className={secondaryAction}>
                       {t("projects.apiDocs")} ↗
                     </a>

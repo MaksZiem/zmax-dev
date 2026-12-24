@@ -83,8 +83,7 @@
     "back": "All projects",
     "details": "Details",
     "source": "Source",
-    "demo": "Demo",
-    "apiDocs": "Try the API",
+    "apiDocs": "API",
     "stack": "Stack",
     "screenshots": "Screenshots",
     "previousScreenshot": "Previous screenshot",
@@ -117,6 +116,20 @@
       "completed": "Completed",
       "mvp": "MVP",
       "archived": "Archived"
+    },
+    "availability": {
+      "online": "Online",
+      "offline": "Offline"
+    },
+    "demoDialog": {
+      "open": "Open app",
+      "title": "Demo account",
+      "lead": "{title} is running live. Sign in with the demo account, which comes with sample data:",
+      "login": "Login (email)",
+      "password": "Password",
+      "note": "Demo data is reset every night, so feel free to try everything. You can also create your own account.",
+      "close": "Close",
+      "go": "Go to the app"
     }
   },
   "cv": {

@@ -38,6 +38,7 @@ export interface Project {
   repo: string | null;
   demo: string | null;
   apiDocs: string | null;
+  online: boolean | null;
   cover: string | null;
   screenshots: Screenshot[];
   quality: Quality | null;
@@ -104,6 +105,7 @@ function toProject(slug: string, data: Frontmatter): Project {
     repo: data.repo ?? null,
     demo: data.demo ?? null,
     apiDocs: data.apiDocs ?? null,
+    online: data.online ?? null,
     cover: publicImage(slug, data.cover),
     screenshots: (data.screenshots ?? []).flatMap(({ file, caption }) => {
       const src = publicImage(slug, file);

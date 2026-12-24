@@ -1,6 +1,8 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AvailabilityBadge } from "@/components/availability-badge";
+import { DemoButton } from "@/components/demo-button";
 import { Markdown } from "@/components/markdown";
 import { ProjectQuality } from "@/components/project-quality";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
@@ -88,7 +90,7 @@ export default async function ProjectPage({
                 {t("source")} ↗
               </a>
             )}
-            {project.apiDocs && (
+            {project.apiDocs && project.online !== false && (
               <a
                 href={project.apiDocs}
                 target="_blank"
@@ -98,16 +100,14 @@ export default async function ProjectPage({
                 {t("apiDocs")} ↗
               </a>
             )}
-            {project.demo && (
-              <a
+            {project.demo && project.online !== false && (
+              <DemoButton
                 href={project.demo}
-                target="_blank"
-                rel="noreferrer"
+                title={project.title}
                 className="rounded-lg border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface"
-              >
-                {t("demo")} ↗
-              </a>
+              />
             )}
+            {project.online !== null && <AvailabilityBadge online={project.online} className="self-center" />}
           </div>
         </header>
 

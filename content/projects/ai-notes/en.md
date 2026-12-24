@@ -16,6 +16,7 @@ tags: [notes, collaboration, crdt, yjs, realtime, rag, embeddings, semantic-sear
 repo: https://github.com/MaksZiem/ai-notes
 demo: https://ai-notes.zmax-dev.pl
 apiDocs: https://api.ai-notes.zmax-dev.pl/api/docs
+online: true
 quality:
   tests: 74
   kinds: [unit]

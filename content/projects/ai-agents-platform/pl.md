@@ -14,8 +14,9 @@ stack:
   ai: [Google Gemini (function calling)]
 tags: [ai-agents, llm, function-calling, human-in-the-loop, job-queue, websockets, rag, ssrf-protection, nestjs, nextjs]
 repo: https://github.com/MaksZiem/ai-agents-platform
-demo: https://ai-agents-platform.zmax-dev.pl
-apiDocs: https://api.ai-agents-platform.zmax-dev.pl/api/docs
+demo: https://agents-platform.zmax-dev.pl
+apiDocs: https://api.agents-platform.zmax-dev.pl/api/docs
+online: true
 quality:
   tests: 155
   kinds: [unit]

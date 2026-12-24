@@ -771,7 +771,19 @@ body {
   color: var(--foreground);
 }
 
-.diagram-dialog::backdrop {
+.demo-dialog {
+  width: min(92vw, 30rem);
+  max-width: none;
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.diagram-dialog::backdrop,
+.demo-dialog::backdrop {
   background: rgb(0 0 0 / 0.6);
 }
 

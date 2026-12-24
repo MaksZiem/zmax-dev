@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import type { Project } from "@/lib/projects";
 import { localePath } from "@/lib/site";
-import { ProjectActions } from "./project-actions";
+import { AvailabilityBadge } from "./availability-badge";
+import { ProjectActions, secondaryAction } from "./project-actions";
 import { StatusBadge } from "./status-badge";
 import { TestsChip } from "./project-quality";
 
@@ -54,6 +56,7 @@ export function CoverPlaceholder({ project }: { project: Project }) {
 }
 
 export function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
+  const t = useTranslations("projects");
   const href = localePath(locale, `/projects/${project.slug}`);
 
   return (
@@ -73,9 +76,10 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="flex items-center gap-3 text-xs text-muted">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
           <StatusBadge status={project.status} />
           <span className="font-mono">{project.period}</span>
+          {project.online !== null && <AvailabilityBadge online={project.online} className="ml-auto" />}
         </div>
 
         <div className="space-y-2">
@@ -96,7 +100,13 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
           ))}
         </ul>
 
-        <ProjectActions project={project} locale={locale} className="pt-1" />
+        <ProjectActions project={project} locale={locale} className="pt-1">
+          {project.apiDocs && project.online !== false && (
+            <a href={project.apiDocs} target="_blank" rel="noreferrer" className={secondaryAction}>
+              {t("apiDocs")} ↗
+            </a>
+          )}
+        </ProjectActions>
       </div>
     </article>
   );

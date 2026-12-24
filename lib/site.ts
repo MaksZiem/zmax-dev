@@ -3,6 +3,11 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 
 export const SITE_URL = "https://www.zmax-dev.pl";
 
+export const DEMO_ACCOUNT = {
+  email: "demo-login@example.com",
+  password: "password-demo",
+};
+
 export function localePath(locale: Locale, path = "") {
   if (locale === DEFAULT_LOCALE) return path || "/";
   return `/${locale}${path}`;

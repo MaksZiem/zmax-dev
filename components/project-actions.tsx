@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Project } from "@/lib/projects";
 import { localePath } from "@/lib/site";
+import { DemoButton } from "./demo-button";
 
 export const secondaryAction =
   "relative z-10 rounded-lg border border-line-strong px-4 py-2 font-medium hover:bg-surface";
@@ -14,7 +15,7 @@ export function ProjectActions({
   className = "",
   children,
 }: {
-  project: Pick<Project, "slug" | "repo" | "demo">;
+  project: Pick<Project, "slug" | "title" | "repo" | "demo" | "online">;
   locale: Locale;
   className?: string;
   children?: ReactNode;
@@ -32,10 +33,8 @@ export function ProjectActions({
           →
         </span>
       </Link>
-      {project.demo && (
-        <a href={project.demo} target="_blank" rel="noreferrer" className={secondaryAction}>
-          {t("demo")} ↗
-        </a>
+      {project.demo && project.online !== false && (
+        <DemoButton href={project.demo} title={project.title} className={secondaryAction} />
       )}
       {project.repo && (
         <a href={project.repo} target="_blank" rel="noreferrer" className={secondaryAction}>

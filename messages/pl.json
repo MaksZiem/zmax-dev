@@ -83,8 +83,7 @@
     "back": "Wszystkie projekty",
     "details": "Szczegóły",
     "source": "Kod",
-    "demo": "Demo",
-    "apiDocs": "Przetestuj API",
+    "apiDocs": "API",
     "stack": "Stack",
     "screenshots": "Zrzuty ekranu",
     "previousScreenshot": "Poprzedni zrzut",
@@ -117,6 +116,20 @@
       "completed": "Ukończony",
       "mvp": "MVP",
       "archived": "Archiwum"
+    },
+    "availability": {
+      "online": "Działa",
+      "offline": "Wyłączona"
+    },
+    "demoDialog": {
+      "open": "Otwórz aplikację",
+      "title": "Konto demo",
+      "lead": "{title} działa na żywo. Zaloguj się na konto demo z gotowymi przykładowymi danymi:",
+      "login": "Login (e-mail)",
+      "password": "Hasło",
+      "note": "Dane demo wracają do stanu początkowego co noc, więc możesz śmiało wszystko testować. Możesz też założyć własne konto.",
+      "close": "Zamknij",
+      "go": "Przejdź do aplikacji"
     }
   },
   "cv": {
