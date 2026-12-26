@@ -57,7 +57,7 @@
       "ebi": {
         "period": "August 2024 – August 2026",
         "school": "e-bi sp. z o.o.",
-        "field": "Frontend Developer",
+        "field": "Software Engineer",
         "note": ""
       }
     }
@@ -145,10 +145,10 @@
       "skills": "Skills",
       "languages": "Languages"
     },
-    "profile": "Computer science engineer with 2 years of commercial experience as a Frontend Developer working on CRM systems. I am building up my backend skills to work as a full-stack developer and deliver complete web applications on my own, and I am growing my experience integrating applications with AI models and LLMs.",
+    "profile": "Computer science engineer with 2 years of commercial experience as a Software Engineer working on CRM systems. I am building up my backend skills to work as a full-stack developer and deliver complete web applications on my own, and I am growing my experience integrating applications with AI models and LLMs.",
     "experience": {
       "ebi": {
-        "role": "Frontend Developer",
+        "role": "Software Engineer",
         "company": "E-BI Sp. z o.o.",
         "period": "August 2024 – August 2026",
         "points": {
