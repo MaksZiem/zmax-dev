@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useId, useRef } from "react";
 import { DEMO_ACCOUNT } from "@/lib/site";
 import { CopyButton } from "./copy-button";
+import { AppWindowIcon, ExternalIcon } from "./icons";
 
 export function DemoButton({ href, title, className }: { href: string; title: string; className: string }) {
   const t = useTranslations("projects.demoDialog");
@@ -20,6 +21,7 @@ export function DemoButton({ href, title, className }: { href: string; title: st
   return (
     <>
       <button type="button" onClick={() => dialogRef.current?.showModal()} className={className}>
+        <AppWindowIcon />
         {t("open")}
       </button>
 
@@ -65,9 +67,10 @@ export function DemoButton({ href, title, className }: { href: string; title: st
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg bg-foreground px-4 py-2 font-medium text-background hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 font-medium text-background hover:opacity-90"
           >
-            {t("go")} ↗
+            {t("go")}
+            <ExternalIcon />
           </a>
         </div>
       </dialog>

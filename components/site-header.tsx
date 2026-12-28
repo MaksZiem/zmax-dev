@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/lib/site";
+import { GitHubIcon } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
 import { SiteNav, type NavItem } from "./site-nav";
 
@@ -14,7 +15,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     { href: localePath(locale, "/projects"), label: t("projects") },
     { href: localePath(locale, "/cv"), label: t("cv") },
     { href: localePath(locale, "/tech-stack"), label: t("techStack") },
-    { href: "https://github.com/MaksZiem", label: "GitHub", external: true },
+    { href: "https://github.com/MaksZiem", label: "GitHub", external: true, icon: <GitHubIcon className="nav-icon" /> },
   ];
 
   return (

@@ -5,9 +5,10 @@ import type { Locale } from "@/i18n/config";
 import type { Project } from "@/lib/projects";
 import { localePath } from "@/lib/site";
 import { DemoButton } from "./demo-button";
+import { ArrowRightIcon, GitHubIcon } from "./icons";
 
 export const secondaryAction =
-  "relative z-10 rounded-lg border border-line-strong px-4 py-2 font-medium hover:bg-surface";
+  "relative z-10 inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2 font-medium hover:bg-surface";
 
 export function ProjectActions({
   project,
@@ -29,16 +30,15 @@ export function ProjectActions({
         className="group/details relative z-10 inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 font-medium text-background hover:opacity-90"
       >
         {t("details")}
-        <span aria-hidden="true" className="transition-transform duration-300 group-hover/details:translate-x-0.5">
-          →
-        </span>
+        <ArrowRightIcon className="transition-transform duration-300 group-hover/details:translate-x-0.5 motion-reduce:transition-none" />
       </Link>
       {project.demo && project.online !== false && (
         <DemoButton href={project.demo} title={project.title} className={secondaryAction} />
       )}
       {project.repo && (
         <a href={project.repo} target="_blank" rel="noreferrer" className={secondaryAction}>
-          {t("source")} ↗
+          <GitHubIcon />
+          {t("source")}
         </a>
       )}
       {children}

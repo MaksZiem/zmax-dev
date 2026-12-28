@@ -1,6 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/back-link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale } from "@/i18n/config";
 import { getProjects } from "@/lib/projects";
@@ -32,9 +33,7 @@ export default async function TechStackPage({ params }: PageProps<"/[lang]/tech-
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
-      <Link href={localePath(lang)} className="text-sm text-muted hover:text-foreground">
-        ← {tProjects("home")}
-      </Link>
+      <BackLink href={localePath(lang)}>{tProjects("home")}</BackLink>
 
       <div className="mb-12 mt-8 max-w-2xl">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h1>

@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { publicPathname } from "@/lib/site";
 
 export interface NavItem {
   href: string;
   label: string;
   external?: boolean;
+  icon?: ReactNode;
 }
 
 interface SiteNavProps {
   items: NavItem[];
   labels: { main: string; open: string; close: string };
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 // Section links ("/#about") are never "current"; page links match their path and anything below it.
@@ -37,14 +38,10 @@ function NavAnchor({
   onNavigate?: () => void;
 }) {
   const content = (
-    <>
-      <span>{item.label}</span>
-      {item.external && (
-        <span aria-hidden="true" className="nav-arrow">
-          ↗
-        </span>
-      )}
-    </>
+    <span className="inline-flex items-center gap-[0.45em]">
+      {item.icon}
+      {item.label}
+    </span>
   );
 
   if (item.external) {

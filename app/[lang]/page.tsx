@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { localeAlternates, localePath } from "@/lib/site";
 import { CopyButton } from "@/components/copy-button";
 import { HeroBackground } from "@/components/hero-background";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { ProjectStack } from "@/components/project-stack";
 import { ProjectStackCard } from "@/components/project-stack-card";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -18,6 +19,9 @@ const CONTACT = {
   github: "https://github.com/MaksZiem",
   instagram: "https://www.instagram.com/m4xys/",
 };
+
+const socialLink = "group inline-flex w-fit items-center gap-2.5 transition-colors hover:text-accent";
+const socialIcon = "size-[1.125rem] text-muted transition-colors group-hover:text-accent";
 
 type TimelineItem = {
   period: string;
@@ -217,9 +221,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
                   {CONTACT.email}
                 </span>
-                <span aria-hidden="true" className="text-accent transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-                  ↗
-                </span>
+                <MailIcon className="size-[0.85em] text-accent transition-transform group-hover:-translate-y-1 motion-reduce:transition-none" />
               </a>
               <CopyButton value={CONTACT.email} label={t("common.copy")} doneLabel={t("common.copied")} />
             </div>
@@ -237,14 +239,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <div>
                 <dt className="font-mono text-xs uppercase tracking-widest text-muted">{t("contact.elsewhere")}</dt>
                 <dd className="mt-3 flex flex-col gap-2 text-lg font-medium">
-                  <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="w-fit hover:text-accent">
-                    LinkedIn ↗
+                  <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className={socialLink}>
+                    <LinkedInIcon className={socialIcon} />
+                    LinkedIn
                   </a>
-                  <a href={CONTACT.github} target="_blank" rel="noreferrer" className="w-fit hover:text-accent">
-                    GitHub ↗
+                  <a href={CONTACT.github} target="_blank" rel="noreferrer" className={socialLink}>
+                    <GitHubIcon className={socialIcon} />
+                    GitHub
                   </a>
-                  <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="w-fit hover:text-accent">
-                    Instagram ↗
+                  <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className={socialLink}>
+                    <InstagramIcon className={socialIcon} />
+                    Instagram
                   </a>
                 </dd>
               </div>

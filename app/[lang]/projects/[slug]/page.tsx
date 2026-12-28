@@ -1,8 +1,9 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AvailabilityBadge } from "@/components/availability-badge";
+import { BackLink } from "@/components/back-link";
 import { DemoButton } from "@/components/demo-button";
+import { BracesIcon, GitHubIcon } from "@/components/icons";
 import { Markdown } from "@/components/markdown";
 import { ProjectQuality } from "@/components/project-quality";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
@@ -66,12 +67,7 @@ export default async function ProjectPage({
       <div className="dot-field" aria-hidden="true" />
       <article className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <header className="border-b border-line pb-10 pt-10 sm:pt-14">
-          <Link
-            href={localePath(lang, "/projects")}
-            className="text-sm text-muted hover:text-foreground"
-          >
-            ← {t("back")}
-          </Link>
+          <BackLink href={localePath(lang, "/projects")}>{t("back")}</BackLink>
           <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-5xl">
             {project.title}
           </h1>
@@ -85,9 +81,10 @@ export default async function ProjectPage({
                 href={project.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90"
               >
-                {t("source")} ↗
+                <GitHubIcon />
+                {t("source")}
               </a>
             )}
             {project.apiDocs && project.online !== false && (
@@ -95,16 +92,17 @@ export default async function ProjectPage({
                 href={project.apiDocs}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface"
+                className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface"
               >
-                {t("apiDocs")} ↗
+                <BracesIcon />
+                {t("apiDocs")}
               </a>
             )}
             {project.demo && project.online !== false && (
               <DemoButton
                 href={project.demo}
                 title={project.title}
-                className="rounded-lg border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface"
+                className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface"
               />
             )}
             {project.online !== null && <AvailabilityBadge online={project.online} className="self-center" />}

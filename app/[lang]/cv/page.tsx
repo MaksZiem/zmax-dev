@@ -1,8 +1,8 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale } from "@/i18n/config";
+import { BackLink } from "@/components/back-link";
 import { ProjectActions } from "@/components/project-actions";
 import { getProjects } from "@/lib/projects";
 import { localeAlternates, localePath } from "@/lib/site";
@@ -66,9 +66,7 @@ export default async function CvPage({ params }: PageProps<"/[lang]/cv">) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
-      <Link href={localePath(lang)} className="text-sm text-muted hover:text-foreground">
-        ← {tProjects("home")}
-      </Link>
+      <BackLink href={localePath(lang)}>{tProjects("home")}</BackLink>
 
       <div className="mb-12 mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">

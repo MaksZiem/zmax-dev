@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Project } from "@/lib/projects";
 import { localePath } from "@/lib/site";
 import { AvailabilityBadge } from "./availability-badge";
+import { BracesIcon } from "./icons";
 import { ProjectActions, secondaryAction } from "./project-actions";
 import { StatusBadge } from "./status-badge";
 import { TestsChip } from "./project-quality";
@@ -103,7 +104,8 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
         <ProjectActions project={project} locale={locale} className="pt-1">
           {project.apiDocs && project.online !== false && (
             <a href={project.apiDocs} target="_blank" rel="noreferrer" className={secondaryAction}>
-              {t("apiDocs")} ↗
+              <BracesIcon />
+              {t("apiDocs")}
             </a>
           )}
         </ProjectActions>

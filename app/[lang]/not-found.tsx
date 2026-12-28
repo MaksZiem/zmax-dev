@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
+import { ArrowLeftIcon } from "@/components/icons";
 import { localePath } from "@/lib/site";
 
 export default async function NotFound() {
@@ -18,7 +19,8 @@ export default async function NotFound() {
           href={localePath(lang)}
           className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 font-medium text-background hover:opacity-90"
         >
-          ← {t("home")}
+          <ArrowLeftIcon />
+          {t("home")}
         </Link>
         <Link
           href={localePath(lang, "/projects")}

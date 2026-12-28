@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import type { Project, StackGroup } from "@/lib/projects";
 import { localePath } from "@/lib/site";
+import { BracesIcon } from "./icons";
 import { stackHighlights } from "./project-card";
 import { getTerminalDemo, REPO_DIRS } from "@/lib/terminal-demos";
 import { ProjectActions, secondaryAction } from "./project-actions";
@@ -95,7 +96,8 @@ export function ProjectStackCard({
                 <ProjectActions project={project} locale={locale} className="mt-5">
                   {project.apiDocs && project.online !== false && (
                     <a href={project.apiDocs} target="_blank" rel="noreferrer" className={secondaryAction}>
-                      {t("projects.apiDocs")} ↗
+                      <BracesIcon />
+                      {t("projects.apiDocs")}
                     </a>
                   )}
                 </ProjectActions>
